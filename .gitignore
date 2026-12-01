@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.venv/
+dist/
+node_modules/
+test-results/
+*.session.json
+playwright-report/

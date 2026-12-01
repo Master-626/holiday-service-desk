@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Holiday Service Desk — operator workbench</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/app.css"><script defer src="/static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workbench</a>
+<header class="topbar"><div class="shell chrome">
+<a class="brand" href="#board" aria-label="Holiday Service Desk, review board"><img src="/static/mark.svg" alt="" width="34" height="34"><b>Holiday Service Desk</b></a>
+<nav aria-label="Workbench sections"><button id="tab-board" type="button" aria-current="page">Review board</button><button id="tab-notices" type="button">Notice register</button><button id="tab-workspace" type="button">Workspace</button></nav>
+<span class="offline"><i></i> Offline workbench</span>
+</div></header>
+<main id="main" class="shell">
+<section class="intro">
+<div><p class="section-tag"><span class="edition">HSD</span> Schedule assurance</p>
+<h1 id="title">Holiday service review</h1><p id="subtitle">Compare published notices with the service days in a GTFS feed.</p></div>
+<svg class="diagram" aria-hidden="true" viewBox="0 0 300 110" fill="none"><path d="M10 25h71c29 0 34 54 68 54h140" stroke="#cb4835" stroke-width="6"/><path d="M10 82h98c40 0 46-52 80-52h101" stroke="#407f82" stroke-width="6"/><path d="M10 57h93c24 0 32 22 53 22h133" stroke="#233f56" stroke-width="6"/><g stroke-width="4" fill="#f6f5ef"><circle cx="44" cy="25" r="6" stroke="#cb4835"/><circle cx="238" cy="30" r="6" stroke="#407f82"/><circle cx="63" cy="82" r="6" stroke="#407f82"/><circle cx="213" cy="79" r="6" stroke="#233f56"/></g><g fill="#233f56"><rect x="284" y="69" width="6" height="19"/><rect x="9" y="48" width="5" height="17"/></g></svg>
+</section>
+<div class="feed-strip"><span class="feed-icon" aria-hidden="true">▤</span><span class="feed-info"><b id="feed-name">Loading example…</b><span id="feed-meta"></span></span><span id="sample-label" class="sample">Bundled example</span><button type="button" id="change-inputs" class="quiet">Manage inputs</button></div>
+<p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+<section id="view-board" class="view">
+<div class="section-heading"><div class="heading-with-count"><h2>Review ledger</h2><span class="count" id="total-rows">0</span></div><div class="export-tools"><label class="sr" for="export-format">Report format</label><select id="export-format"><option value="html">HTML report</option><option value="csv">CSV ledger</option><option value="json">JSON evidence</option></select><button type="button" id="download-report" class="primary">Export report</button></div></div>
+<div id="summary-strip" class="summary-strip" aria-label="Finding totals"></div>
+<div class="split">
+<section class="ledger-panel" aria-label="Route findings"><div class="panel-tools"><div><span class="small-title">Route findings</span><small id="visible-count"></small></div><div class="filters"><label class="sr" for="status-filter">Finding filter</label><select id="status-filter"><option value="">All findings</option><option value="mismatch">Mismatch</option><option value="match">Match</option><option value="insufficient">Insufficient</option><option value="outside">Outside coverage</option><option value="unreviewed">Unreviewed</option></select><label class="sr" for="route-filter">Route filter</label><select id="route-filter"><option value="">All routes</option></select></div></div>
+<div class="table-scroll"><table><thead><tr><th scope="col">Route / notice</th><th scope="col">Service day</th><th scope="col">Dir.</th><th scope="col">Finding</th></tr></thead><tbody id="board-rows"></tbody></table></div><div id="board-empty" class="empty" hidden></div>
+<div class="panel-foot"><span class="key-mark">i</span> Dates are GTFS service days. Times after 24:00 stay on that day.</div>
+</section>
+<aside id="evidence-sheet" class="evidence-panel" aria-label="Selected finding"></aside>
+</div></section>
+<section id="view-notices" class="view" hidden><div class="section-heading"><div class="heading-with-count"><h2>Published expectations</h2><span id="total-notices" class="count">0</span></div><button type="button" id="new-notice" class="primary">Add notice</button></div><div class="surface"><div id="notice-list"></div></div></section>
+<section id="view-workspace" class="view" hidden><div class="section-heading"><h2>Workspace files</h2></div><div class="workspace-grid">
+<section class="file-card"><span class="filetype">.zip</span><h3>Open a GTFS feed</h3><p>Start a separate review with a local schedule ZIP. The archive stays unchanged. Add your own published notices next.</p><label class="file-button" for="feed-file">Choose feed ZIP</label><input class="file-input" type="file" id="feed-file" accept=".zip,application/zip"></section>
+<section class="file-card"><span class="filetype">.json</span><h3>Resume a session</h3><p>Restore the embedded feed, notices and review decisions. The desk reruns the checks before accepting saved sign-offs.</p><label class="file-button" for="session-file">Open session</label><input class="file-input" type="file" id="session-file" accept=".json,application/json"></section>
+<section class="file-card"><span class="filetype">Save</span><h3>Keep this review</h3><p>Download a portable session before closing this tab. It includes the original feed and your review notes; store it accordingly.</p><button id="save-session" type="button">Save session</button></section>
+<section class="file-card"><span class="filetype">Demo</span><h3>Explore the example</h3><p>Load the bundled fictional network and its sample notices. No current operating conditions are represented.</p><button id="load-demo" type="button">Load example</button></section>
+</div></section>
+<footer><span>Holiday Service Desk</span><span>Operator review only. A finding is not a rider advisory.</span></footer>
+</main>
+<dialog id="notice-dialog" aria-labelledby="dialog-title"><form id="notice-form"><div class="dialog-header"><h2 id="dialog-title">Add notice</h2><button id="close-notice" type="button" class="iconbutton" aria-label="Close form">×</button></div><p class="desc">Enter the service expectation as published. The desk does not infer rules from holiday names.</p><div class="form-grid">
+<label>Notice ID<input name="id" id="notice-id" required maxlength="120" placeholder="e.g. bulletin-24"></label><label>Service date<input type="date" name="date" id="notice-date" required></label>
+<label class="full">Source (public URL or document citation)<input id="notice-source" name="source" required maxlength="1500" placeholder="Bulletin title, issue date and page, or URL"></label>
+<label class="full">Route scope<select id="scope-type"><option value="all">All routes in feed</option><option value="some">Selected route IDs</option></select></label><label id="route-option" class="full" hidden>Route IDs (one per line)<textarea id="notice-routes" rows="2"></textarea><small id="route-hint"></small></label>
+<label class="full">Published expectation<select id="notice-kind" name="kind"><option value="suspended">No service</option><option value="reference">Same as reference day</option><option value="window">Departures within a time window</option></select></label>
+<label id="ref-option" class="full" hidden>Explicit reference date<input id="reference-date" type="date"></label>
+<div id="window-option" class="full" hidden><div class="form-grid"><label>Earliest departure<input id="start-time" placeholder="06:00" maxlength="9"></label><label>Latest departure<input id="end-time" placeholder="25:10" maxlength="9"></label></div><small>Inclusive first-stop departure bounds, not promised endpoints. Extended service-day hours are allowed.</small></div></div>
+<p role="alert" id="form-error" hidden></p><div class="dialog-actions"><button type="button" id="cancel-notice">Cancel</button><button type="submit" id="submit-notice" class="primary">Save and check</button></div></form></dialog>
+</body></html>

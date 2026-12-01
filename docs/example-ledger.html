@@ -1,0 +1,585 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday Service Desk · evidence ledger</title><style>
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:4vw;background:#f5f2e9;color:#172b38;font:16px/1.6 system-ui}
+header{border-top:9px solid #182d39}h1{font:clamp(36px,6vw,70px)/1 Georgia,serif;margin:.4em 0}
+article,details{background:#fffdf7;border:1px solid #b8c2bf;padding:1rem;margin:1rem 0}article details{background:#f5f4ef}
+aside,code,pre{overflow-wrap:anywhere;white-space:pre-wrap}small,b{letter-spacing:.05em}h2{margin:0}summary{cursor:pointer}dd{margin:0 0 .55em}dt{font-weight:bold}
+@media print{body{padding:0}article{break-inside:avoid}details{display:block}}</style>
+<header><p>OPERATIONS RECORD &nbsp; / &nbsp; STATIC SCHEDULE</p><h1>Holiday evidence ledger</h1>
+<p>Operator-entered notices compared with a local schedule. A review decision annotates, but never replaces, the computed result. This is not a statement of actual operations.</p></header><aside>8 evidence rows · 1 reviewed<br>Feed SHA-256: <code>75b3fb2697a881d32f5d639d598bfcf2451e208fc9f49b18aeb42ffc401793c6</code><br>Audit ID: <code>d0ebb3f049a32b78a7e8f2cf74dc391c6034f7cd87e0eeebe30db36863b3eaa3</code></aside><details><summary>Operator-entered notice register</summary><pre>[
+  {
+    &quot;id&quot;: &quot;WIN-01&quot;,
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;routes&quot;: [
+      &quot;H1&quot;
+    ],
+    &quot;kind&quot;: &quot;suspended&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 1 (fictional)&quot;
+  },
+  {
+    &quot;id&quot;: &quot;WIN-02&quot;,
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;routes&quot;: [
+      &quot;A2&quot;
+    ],
+    &quot;kind&quot;: &quot;reference&quot;,
+    &quot;reference_date&quot;: &quot;2026-12-20&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 2 (fictional)&quot;
+  },
+  {
+    &quot;id&quot;: &quot;WIN-03&quot;,
+    &quot;date&quot;: &quot;2026-12-24&quot;,
+    &quot;routes&quot;: [
+      &quot;N7&quot;
+    ],
+    &quot;kind&quot;: &quot;window&quot;,
+    &quot;start&quot;: &quot;24:00:00&quot;,
+    &quot;end&quot;: &quot;25:15:00&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 3 (fictional)&quot;
+  },
+  {
+    &quot;id&quot;: &quot;WIN-04&quot;,
+    &quot;date&quot;: &quot;2026-12-26&quot;,
+    &quot;routes&quot;: [
+      &quot;Q4&quot;
+    ],
+    &quot;kind&quot;: &quot;window&quot;,
+    &quot;start&quot;: &quot;18:30:00&quot;,
+    &quot;end&quot;: &quot;20:30:00&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 4 (fictional)&quot;
+  },
+  {
+    &quot;id&quot;: &quot;WIN-05&quot;,
+    &quot;date&quot;: &quot;2027-01-01&quot;,
+    &quot;routes&quot;: [
+      &quot;H1&quot;
+    ],
+    &quot;kind&quot;: &quot;suspended&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 5 (fictional)&quot;
+  }
+]</pre></details><article><small>2026-12-25 &nbsp; / &nbsp; NOTICE WIN-01</small><h2>H1 · direction 0</h2><p><b>Differs from notice</b> — Calendar activates trips despite the published suspension.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 1 (fictional)</dd><dt>Human decision</dt><dd>Follow up Sample desk Check the retained weekday trips against circular W-16.</dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;H-WD&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 2,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;harbor-0705&quot;,
+        &quot;service_id&quot;: &quot;H-WD&quot;,
+        &quot;trips_line&quot;: 2,
+        &quot;first_stop_id&quot;: &quot;H&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 2,
+        &quot;last_stop_times_line&quot;: 3,
+        &quot;stop_time_pattern_sha256&quot;: &quot;9f4e5db237b4944beb9bc9f16dff89889083f621ed101e89d5c21d65d7e38910&quot;,
+        &quot;departure&quot;: &quot;07:05:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;07:05:00&quot;,
+    &quot;last_departure&quot;: &quot;07:05:00&quot;
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;suspended&quot;
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-01&quot;,
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 1 (fictional)&quot;,
+    &quot;kind&quot;: &quot;suspended&quot;,
+    &quot;routes&quot;: [
+      &quot;H1&quot;
+    ]
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  }
+}</pre></details><small>Row 3d2246509df8c02c488b3f140e4c1c9c659a70f8c9bcb468c4e417fe96f77ae9</small></article><article><small>2026-12-25 &nbsp; / &nbsp; NOTICE WIN-01</small><h2>H1 · direction 1</h2><p><b>Differs from notice</b> — Calendar activates trips despite the published suspension.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 1 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;H-WD&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 2,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;harbor-1740&quot;,
+        &quot;service_id&quot;: &quot;H-WD&quot;,
+        &quot;trips_line&quot;: 3,
+        &quot;first_stop_id&quot;: &quot;A&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 4,
+        &quot;last_stop_times_line&quot;: 5,
+        &quot;stop_time_pattern_sha256&quot;: &quot;c56071f354eea750448d35b27a9b333c992e079264536d176c876739d79678fd&quot;,
+        &quot;departure&quot;: &quot;17:40:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;17:40:00&quot;,
+    &quot;last_departure&quot;: &quot;17:40:00&quot;
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;suspended&quot;
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-01&quot;,
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 1 (fictional)&quot;,
+    &quot;kind&quot;: &quot;suspended&quot;,
+    &quot;routes&quot;: [
+      &quot;H1&quot;
+    ]
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  }
+}</pre></details><small>Row 855402d43f8834aa4fd754a89fb2a51bf99cb11488c325e0d1bad3cb1b37d9f9</small></article><article><small>2026-12-25 &nbsp; / &nbsp; NOTICE WIN-02</small><h2>A2 · direction 0</h2><p><b>Matches notice</b> — Published departures, ordered stop/time patterns and headway blocks match the reference day.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 2 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: false,
+        &quot;calendar_line&quot;: 4,
+        &quot;exception_type&quot;: 1,
+        &quot;calendar_dates_line&quot;: 3,
+        &quot;resolution&quot;: &quot;added&quot;
+      },
+      {
+        &quot;service_id&quot;: &quot;A-WD&quot;,
+        &quot;active&quot;: false,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 3,
+        &quot;exception_type&quot;: 2,
+        &quot;calendar_dates_line&quot;: 2,
+        &quot;resolution&quot;: &quot;removed&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;archive-1015&quot;,
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;trips_line&quot;: 6,
+        &quot;first_stop_id&quot;: &quot;A&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 10,
+        &quot;last_stop_times_line&quot;: 11,
+        &quot;stop_time_pattern_sha256&quot;: &quot;c56071f354eea750448d35b27a9b333c992e079264536d176c876739d79678fd&quot;,
+        &quot;departure&quot;: &quot;10:15:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;10:15:00&quot;,
+    &quot;last_departure&quot;: &quot;10:15:00&quot;
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;reference&quot;,
+    &quot;extra_scheduled&quot;: 0,
+    &quot;missing_scheduled&quot;: 0,
+    &quot;extra_headway_blocks&quot;: 0,
+    &quot;missing_headway_blocks&quot;: 0,
+    &quot;extra_examples&quot;: [],
+    &quot;missing_examples&quot;: []
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-02&quot;,
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 2 (fictional)&quot;,
+    &quot;kind&quot;: &quot;reference&quot;,
+    &quot;routes&quot;: [
+      &quot;A2&quot;
+    ],
+    &quot;reference_date&quot;: &quot;2026-12-20&quot;
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  },
+  &quot;reference&quot;: {
+    &quot;date&quot;: &quot;2026-12-20&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 4,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      },
+      {
+        &quot;service_id&quot;: &quot;A-WD&quot;,
+        &quot;active&quot;: false,
+        &quot;weekly_active&quot;: false,
+        &quot;calendar_line&quot;: 3,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;archive-1015&quot;,
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;trips_line&quot;: 6,
+        &quot;first_stop_id&quot;: &quot;A&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 10,
+        &quot;last_stop_times_line&quot;: 11,
+        &quot;stop_time_pattern_sha256&quot;: &quot;c56071f354eea750448d35b27a9b333c992e079264536d176c876739d79678fd&quot;,
+        &quot;departure&quot;: &quot;10:15:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;10:15:00&quot;,
+    &quot;last_departure&quot;: &quot;10:15:00&quot;
+  }
+}</pre></details><small>Row 53d692c9d4e0f189a59fb733ab80e4ca985cc313cdf47e7d93105b21fd726c5e</small></article><article><small>2026-12-25 &nbsp; / &nbsp; NOTICE WIN-02</small><h2>A2 · direction 1</h2><p><b>Matches notice</b> — Published departures, ordered stop/time patterns and headway blocks match the reference day.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 2 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: false,
+        &quot;calendar_line&quot;: 4,
+        &quot;exception_type&quot;: 1,
+        &quot;calendar_dates_line&quot;: 3,
+        &quot;resolution&quot;: &quot;added&quot;
+      },
+      {
+        &quot;service_id&quot;: &quot;A-WD&quot;,
+        &quot;active&quot;: false,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 3,
+        &quot;exception_type&quot;: 2,
+        &quot;calendar_dates_line&quot;: 2,
+        &quot;resolution&quot;: &quot;removed&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;archive-1430&quot;,
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;trips_line&quot;: 7,
+        &quot;first_stop_id&quot;: &quot;H&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 12,
+        &quot;last_stop_times_line&quot;: 13,
+        &quot;stop_time_pattern_sha256&quot;: &quot;9f4e5db237b4944beb9bc9f16dff89889083f621ed101e89d5c21d65d7e38910&quot;,
+        &quot;departure&quot;: &quot;14:30:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;14:30:00&quot;,
+    &quot;last_departure&quot;: &quot;14:30:00&quot;
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;reference&quot;,
+    &quot;extra_scheduled&quot;: 0,
+    &quot;missing_scheduled&quot;: 0,
+    &quot;extra_headway_blocks&quot;: 0,
+    &quot;missing_headway_blocks&quot;: 0,
+    &quot;extra_examples&quot;: [],
+    &quot;missing_examples&quot;: []
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-02&quot;,
+    &quot;date&quot;: &quot;2026-12-25&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 2 (fictional)&quot;,
+    &quot;kind&quot;: &quot;reference&quot;,
+    &quot;routes&quot;: [
+      &quot;A2&quot;
+    ],
+    &quot;reference_date&quot;: &quot;2026-12-20&quot;
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  },
+  &quot;reference&quot;: {
+    &quot;date&quot;: &quot;2026-12-20&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 4,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      },
+      {
+        &quot;service_id&quot;: &quot;A-WD&quot;,
+        &quot;active&quot;: false,
+        &quot;weekly_active&quot;: false,
+        &quot;calendar_line&quot;: 3,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;archive-1430&quot;,
+        &quot;service_id&quot;: &quot;A-SUN&quot;,
+        &quot;trips_line&quot;: 7,
+        &quot;first_stop_id&quot;: &quot;H&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 12,
+        &quot;last_stop_times_line&quot;: 13,
+        &quot;stop_time_pattern_sha256&quot;: &quot;9f4e5db237b4944beb9bc9f16dff89889083f621ed101e89d5c21d65d7e38910&quot;,
+        &quot;departure&quot;: &quot;14:30:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;14:30:00&quot;,
+    &quot;last_departure&quot;: &quot;14:30:00&quot;
+  }
+}</pre></details><small>Row 84a7c70b6601147b92763f98807e9951360a90a1277c163604183c0b9c725254</small></article><article><small>2026-12-24 &nbsp; / &nbsp; NOTICE WIN-03</small><h2>N7 · direction 0</h2><p><b>Matches notice</b> — Scheduled departures and any headway intervals fit the announced origin window.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 3 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2026-12-24&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;N-ALL&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 5,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;pier-2510&quot;,
+        &quot;service_id&quot;: &quot;N-ALL&quot;,
+        &quot;trips_line&quot;: 8,
+        &quot;first_stop_id&quot;: &quot;N&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 14,
+        &quot;last_stop_times_line&quot;: 15,
+        &quot;stop_time_pattern_sha256&quot;: &quot;611b1cf21025b3c4c86a2be2f248fb5abbd3b0c699952a337b0bf48fcb99099a&quot;,
+        &quot;departure&quot;: &quot;25:10:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 1,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: &quot;25:10:00&quot;,
+    &quot;last_departure&quot;: &quot;25:10:00&quot;
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;window&quot;,
+    &quot;inclusive_origin_window&quot;: [
+      &quot;24:00:00&quot;,
+      &quot;25:15:00&quot;
+    ]
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-03&quot;,
+    &quot;date&quot;: &quot;2026-12-24&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 3 (fictional)&quot;,
+    &quot;kind&quot;: &quot;window&quot;,
+    &quot;routes&quot;: [
+      &quot;N7&quot;
+    ],
+    &quot;start&quot;: &quot;24:00:00&quot;,
+    &quot;end&quot;: &quot;25:15:00&quot;
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  }
+}</pre></details><small>Row 131a28ae8343fa6a65b7e4f63536068c6f34d1352a4391f5752f6a7c8c93c1a6</small></article><article><small>2026-12-26 &nbsp; / &nbsp; NOTICE WIN-04</small><h2>Q4 · direction unknown</h2><p><b>Insufficient evidence</b> — Missing direction_id prevents directional attribution; inspect unassigned trips.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 4 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2026-12-26&quot;,
+    &quot;coverage&quot;: &quot;covered&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;Q-ALL&quot;,
+        &quot;active&quot;: true,
+        &quot;weekly_active&quot;: true,
+        &quot;calendar_line&quot;: 6,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;quarry-loop-template&quot;,
+        &quot;service_id&quot;: &quot;Q-ALL&quot;,
+        &quot;trips_line&quot;: 9,
+        &quot;first_stop_id&quot;: &quot;Q&quot;,
+        &quot;stop_count&quot;: 2,
+        &quot;first_stop_times_line&quot;: 16,
+        &quot;last_stop_times_line&quot;: 17,
+        &quot;stop_time_pattern_sha256&quot;: &quot;5f97bc28c16ffbf4f94e318f6e2882669fb91cfb461bf45906512a110325322e&quot;,
+        &quot;template_departure&quot;: &quot;18:00:00&quot;
+      }
+    ],
+    &quot;scheduled_count&quot;: 0,
+    &quot;frequency_blocks&quot;: [
+      {
+        &quot;trip_id&quot;: &quot;quarry-loop-template&quot;,
+        &quot;start&quot;: &quot;18:00:00&quot;,
+        &quot;end_exclusive&quot;: &quot;21:00:00&quot;,
+        &quot;headway_secs&quot;: 900,
+        &quot;exact_times&quot;: 0,
+        &quot;frequencies_line&quot;: 2
+      }
+    ],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: null,
+    &quot;last_departure&quot;: null
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;window&quot;
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-04&quot;,
+    &quot;date&quot;: &quot;2026-12-26&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 4 (fictional)&quot;,
+    &quot;kind&quot;: &quot;window&quot;,
+    &quot;routes&quot;: [
+      &quot;Q4&quot;
+    ],
+    &quot;start&quot;: &quot;18:30:00&quot;,
+    &quot;end&quot;: &quot;20:30:00&quot;
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  }
+}</pre></details><small>Row be1ead6f7ae59709dbde26bfc3471754cb327dd64644c2d16b1baecc41bcd385</small></article><article><small>2027-01-01 &nbsp; / &nbsp; NOTICE WIN-05</small><h2>H1 · direction 0</h2><p><b>Outside coverage</b> — Target or reference service day falls outside the feed coverage boundary.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 5 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2027-01-01&quot;,
+    &quot;coverage&quot;: &quot;outside&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;H-WD&quot;,
+        &quot;active&quot;: false,
+        &quot;weekly_active&quot;: false,
+        &quot;calendar_line&quot;: 2,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [],
+    &quot;scheduled_count&quot;: 0,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: null,
+    &quot;last_departure&quot;: null
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;suspended&quot;
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-05&quot;,
+    &quot;date&quot;: &quot;2027-01-01&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 5 (fictional)&quot;,
+    &quot;kind&quot;: &quot;suspended&quot;,
+    &quot;routes&quot;: [
+      &quot;H1&quot;
+    ]
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  }
+}</pre></details><small>Row 4fb9abde04f4809f1afc58e6b77828b6b2b56cff41b2e0801e2e5aea09013828</small></article><article><small>2027-01-01 &nbsp; / &nbsp; NOTICE WIN-05</small><h2>H1 · direction 1</h2><p><b>Outside coverage</b> — Target or reference service day falls outside the feed coverage boundary.</p><dl><dt>Source</dt><dd>Wickwater winter circular W-16, section 5 (fictional)</dd><dt>Human decision</dt><dd>Unreviewed  </dd></dl><details><summary>Inspect service-day evidence</summary><pre>{
+  &quot;target&quot;: {
+    &quot;date&quot;: &quot;2027-01-01&quot;,
+    &quot;coverage&quot;: &quot;outside&quot;,
+    &quot;calendar&quot;: [
+      {
+        &quot;service_id&quot;: &quot;H-WD&quot;,
+        &quot;active&quot;: false,
+        &quot;weekly_active&quot;: false,
+        &quot;calendar_line&quot;: 2,
+        &quot;exception_type&quot;: null,
+        &quot;calendar_dates_line&quot;: null,
+        &quot;resolution&quot;: &quot;weekly rule&quot;
+      }
+    ],
+    &quot;trips&quot;: [],
+    &quot;scheduled_count&quot;: 0,
+    &quot;frequency_blocks&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;first_departure&quot;: null,
+    &quot;last_departure&quot;: null
+  },
+  &quot;comparison&quot;: {
+    &quot;kind&quot;: &quot;suspended&quot;
+  },
+  &quot;notice&quot;: {
+    &quot;id&quot;: &quot;WIN-05&quot;,
+    &quot;date&quot;: &quot;2027-01-01&quot;,
+    &quot;source&quot;: &quot;Wickwater winter circular W-16, section 5 (fictional)&quot;,
+    &quot;kind&quot;: &quot;suspended&quot;,
+    &quot;routes&quot;: [
+      &quot;H1&quot;
+    ]
+  },
+  &quot;coverage_boundary&quot;: {
+    &quot;start&quot;: &quot;2026-12-01&quot;,
+    &quot;end&quot;: &quot;2026-12-31&quot;,
+    &quot;basis&quot;: &quot;feed_info.txt&quot;,
+    &quot;feed_info_line&quot;: 2
+  }
+}</pre></details><small>Row c3085c56cd6b6547af1e30594490675d3ea41580b533c353e49edb6f25e69205</small></article></html>

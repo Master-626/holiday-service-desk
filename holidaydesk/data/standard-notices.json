@@ -1,0 +1,4 @@
+[
+  {"id":"SPEC-01","date":"2007-06-04","routes":["AB"],"kind":"suspended","source":"Synthetic check of FULLW removal; not an agency announcement"},
+  {"id":"SPEC-02","date":"2007-06-05","routes":["AB"],"kind":"suspended","source":"Deliberately contrary test expectation; not an agency announcement"}
+]

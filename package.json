@@ -1,0 +1,8 @@
+{
+  "name": "holiday-service-desk-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser QA only; never needed to run the desk",
+  "scripts": { "test:browser": "node tests/workbench.cjs" },
+  "devDependencies": { "playwright": "1.56.1" }
+}

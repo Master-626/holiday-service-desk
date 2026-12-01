@@ -1,0 +1,5 @@
+[
+  {"id":"ROSTER-01","date":"2026-12-25","routes":["H1"],"kind":"suspended","source":"Fictional limited-service roster R-3, section 1"},
+  {"id":"ROSTER-02","date":"2026-12-25","routes":["A2"],"kind":"window","start":"10:00","end":"15:00","source":"Fictional limited-service roster R-3, section 2"},
+  {"id":"ROSTER-03","date":"2026-12-29","routes":["H1"],"kind":"suspended","source":"Fictional limited-service roster R-3, section 3"}
+]

@@ -1,0 +1,7 @@
+[
+  {"id":"WIN-01","date":"2026-12-25","routes":["H1"],"kind":"suspended","source":"Wickwater winter circular W-16, section 1 (fictional)"},
+  {"id":"WIN-02","date":"2026-12-25","routes":["A2"],"kind":"reference","reference_date":"2026-12-20","source":"Wickwater winter circular W-16, section 2 (fictional)"},
+  {"id":"WIN-03","date":"2026-12-24","routes":["N7"],"kind":"window","start":"24:00:00","end":"25:15:00","source":"Wickwater winter circular W-16, section 3 (fictional)"},
+  {"id":"WIN-04","date":"2026-12-26","routes":["Q4"],"kind":"window","start":"18:30:00","end":"20:30:00","source":"Wickwater winter circular W-16, section 4 (fictional)"},
+  {"id":"WIN-05","date":"2027-01-01","routes":["H1"],"kind":"suspended","source":"Wickwater winter circular W-16, section 5 (fictional)"}
+]
