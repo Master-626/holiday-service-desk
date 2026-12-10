@@ -96,7 +96,7 @@ def _archive(blob):
             if any(i.flag_bits & 1 for i in entries):
                 raise ValueError("Encrypted GTFS ZIP members are not supported")
             yield archive
-    except (zipfile.BadZipFile, NotImplementedError, RuntimeError, UnicodeError,
+    except (zipfile.BadZipFile, NotImplementedError, RuntimeError, UnicodeError, OSError,
             csv.Error, EOFError, zlib.error) as exc:
         raise ValueError(f"Could not read GTFS ZIP / UTF-8 CSV: {exc}") from exc
 
@@ -412,7 +412,7 @@ def _verdict(notice, route_known, has_templates, ambiguous, direction, target, r
             return "mismatch", "An entire frequency-service interval lies outside the announced window."
         if any(start < a or end-1 > b for start, end, _, _ in floating):
             return "insufficient", "A headway interval crosses a window edge; exact departures are not specified."
-        if any("first-stop" in msg for msg in t["issues"]):
+        if any("departure" in trip and trip["departure"] is None for trip in t["trips"]):
             return "insufficient", "A trip has no unambiguous first-stop departure time."
         return "match", "Scheduled departures and any headway intervals fit the announced origin window."
     other, other_fixed, other_floating = ref

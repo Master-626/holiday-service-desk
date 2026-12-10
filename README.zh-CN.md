@@ -34,8 +34,44 @@ python -m holidaydesk demo winter-case
 python -m holidaydesk inspect winter-case/demo.zip
 python -m holidaydesk audit winter-case/demo.zip winter-case/demo-notices.json --format html --out review.html
 python -m holidaydesk audit winter-case/demo.zip winter-case/demo-notices.json --format csv --out ledger.csv
+python -m holidaydesk audit winter-case/demo.zip winter-case/demo-notices.json --summary --out review.json
+python -m holidaydesk audit winter-case/demo.zip winter-case/demo-notices.json --summary --fail-on-findings
 ```
 
-默认输出 JSON；传入 `--fail-on-findings` 时，完成且包含非一致行返回 **3**。正常完成为 **0**，输入、路径或调用错误为 **2**。输出文件必须是新文件。参见[接口、覆盖边界和限制](docs/architecture.md)。从相同标签运行 `python tools/build.py` 可复现 wheel、单文件应用及 SHA-256；`python tools/package_smoke.py` 校验两次构建字节一致，并在源码目录外运行打包版本。
+默认输出 JSON；传入 `--fail-on-findings` 时，完成且包含非一致行返回 **3**，完整报告仍先写出。正常完成为 **0**，输入、路径或调用错误为 **2**。输出文件必须是新文件。参见[接口、覆盖边界和限制](docs/architecture.md)。
+
+新增 **`--summary`**：导出成功后向 **stderr** 输出总行数和四种状态的计数，零计数也保留，不会混入 stdout 上的 JSON、CSV 或 HTML。它可与 `--out`、`--fail-on-findings` 配合使用；输入无效或输出文件已存在时，不打印成功摘要。随附示例的摘要为：
+
+```text
+Summary: 8 rows; match=3; mismatch=2; insufficient=1; outside=2
+```
+
+公告 ID 按原文精确区分，`"WIN-02"` 与 `" WIN-02 "` 是两个不同 ID；整理公告或关联导出表时应保持一致。线路范围使用 GTFS 的 route_id，而非显示名称；参照班表须指定不同于目标日的具体运营日期。
+
+## 开发验证与打包
+
+在仓库根目录执行。Python 要求 3.10+；浏览器检查另需 Node 22 和 Chrome。先安装固定版本的开发工具：
+
+```sh
+python -m pip install -r requirements-dev.txt
+npm ci --ignore-scripts
+```
+
+再运行：
+
+```sh
+python -m ruff check .
+python -m pytest
+python -m unittest discover -s tests -v
+npm test
+python tools/package_smoke.py
+python tools/build.py
+```
+
+`npm test` 调用原有 `npm run test:browser`，启动临时本机服务并验证工作台。需要时设置 `CHROME_PATH` 或 `PYTHON`；例如 Linux 使用 Chromium 可运行 `CHROME_PATH=/usr/bin/chromium npm test`。仓库根目录直接执行 `pytest` 也可正常导入包，原有 unittest 发现方式继续支持。CI 在推送到 `main` 和 pull request 时执行 Linux/Windows Python 检查，并在 Linux 执行浏览器检查。
+
+应用、测试和构建过程均不下载 feed、不访问外部服务；安装开发依赖可能需要包索引，离线开发机须预先备好固定版本的 Python 包、锁定的 npm 包和浏览器。真实运营数据测试仅在设置 `HOLIDAYDESK_UP_EXPRESS_ZIP` 时读取本地快照并核验哈希，默认跳过。
+
+从相同标签运行 `python tools/build.py` 可复现 wheel、单文件应用及 SHA-256；修改后的源码会产生不同摘要。`python tools/package_smoke.py` 校验同一源码两次构建字节一致，并在源码目录外运行打包版本。构建不需要第三方构建后端，Python 应用仍仅依赖标准库。
 
 软件、原创建模数据及实录使用 MIT；随附标准小样例为独立的 Apache-2.0 许可，真实运营数据未再分发。详见[数据来源和许可](holidaydesk/data/DATA-NOTICES.md)。开发使用了 AI 辅助；图片和影片均来自实际运行，不是运营机构的背书。
