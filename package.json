@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "Browser QA only; never needed to run the desk",
-  "scripts": { "test:browser": "node tests/workbench.cjs" },
+  "scripts": { "test": "npm run test:browser", "test:browser": "node tests/workbench.cjs" },
   "devDependencies": { "playwright": "1.56.1" }
 }

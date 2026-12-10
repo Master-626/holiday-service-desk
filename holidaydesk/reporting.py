@@ -63,7 +63,7 @@ def export(a, decisions, fmt):
         f = io.StringIO(newline="")
         w = csv.writer(f)
         w.writerow((*fields, "decision", "reviewer", "note", "notice_json", "evidence_json", "feed_sha256", "audit_id"))
-        notices = {n["id"].strip(): n for n in a["notices"]}
+        notices = {n["id"]: n for n in a["notices"]}
         for r in a["rows"]:
             d = decisions.get(r["id"], {})
             w.writerow([_sheet(r[k]) for k in fields] +

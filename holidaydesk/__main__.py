@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import webbrowser
+from collections import Counter
 from importlib.resources import files
 
 from . import __version__
@@ -61,6 +62,7 @@ def cli(argv=None):
     a.add_argument("--out",type=Path,help="new file; otherwise writes to stdout")
     a.add_argument("--decisions",type=Path,help="JSON object keyed by row ID (from a matching session)")
     a.add_argument("--fail-on-findings",action="store_true",help="exit 3 when any row does not match")
+    a.add_argument("--summary",action="store_true",help="print row and status counts to stderr after a successful export")
     args = p.parse_args(argv)
     try:
         if args.cmd in (None, "serve"):
@@ -98,6 +100,11 @@ def cli(argv=None):
             print(f"{len(result['rows'])} rows -> {args.out}",file=sys.stderr)
         else:
             sys.stdout.buffer.write(blob)
+        if args.summary:
+            counts = Counter(row["status"] for row in result["rows"])
+            totals = "; ".join(f"{status}={counts[status]}" for status in
+                               ("match", "mismatch", "insufficient", "outside"))
+            print(f"Summary: {len(result['rows'])} rows; {totals}", file=sys.stderr)
         return 3 if args.fail_on_findings and any(r["status"]!="match" for r in result["rows"]) else 0
     except (OSError, ValueError, TypeError) as e:
         print(f"holidaydesk: {e}",file=sys.stderr)
