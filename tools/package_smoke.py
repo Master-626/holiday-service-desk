@@ -1,7 +1,6 @@
 """Run the built zipapp OUTSIDE the checkout; verify demos, resources and byte repeatability."""
-import hashlib,json,subprocess,sys,tempfile
+import json,subprocess,sys,tempfile
 from pathlib import Path
-from threading import Thread
 from urllib.request import urlopen
 ROOT=Path(__file__).resolve().parents[1]
 
